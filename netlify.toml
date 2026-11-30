@@ -1,14 +1,20 @@
 [build]
-  command = "npm run build"
+  command = "npm install --ignore-scripts && npm run build"
   publish = ".output/public"
-  functions = ".output/server"
+  
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--ignore-scripts"
 
 [[redirects]]
   from = "/*"
-  to = "/.netlify/functions/server"
+  to = "/index.html"
   status = 200
+  force = false
 
-[functions]
-  directory = ".output/server"
-  node_bundler = "none"
-  external_node_modules = ["@tanstack/start"]
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
