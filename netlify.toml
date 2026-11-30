@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = ".output/public"
+  functions = ".output/server"
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/server"
+  status = 200
+
+[functions]
+  directory = ".output/server"
+  node_bundler = "none"
+  external_node_modules = ["@tanstack/start"]
